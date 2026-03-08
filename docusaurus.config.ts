@@ -5,8 +5,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'My Site',
-  tagline: 'Dinosaurs are cool',
+  title: 'FOSSatMARA',
+  tagline: 'Empowering innovation through open source. ',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -22,8 +22,8 @@ const config: Config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'facebook', // Usually your GitHub org/user name.
-  projectName: 'docusaurus', // Usually your repo name.
+  organizationName: 'FOSSatMARA', // Usually your GitHub org/user name.
+  projectName: 'FOSSatMARAsite', // Usually your repo name.
 
   onBrokenLinks: 'throw',
 
@@ -62,84 +62,63 @@ const config: Config = {
           onUntruncatedBlogPosts: 'warn',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          // Use require.resolve so the preset reliably finds and bundles
+          // the custom CSS file during dev and production builds.
+          customCss: require.resolve('./src/css/custom.css'),
         },
       } satisfies Preset.Options,
     ],
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
-    colorMode: {
-      respectPrefersColorScheme: true,
+  colorMode: {
+  defaultMode: 'light',
+  disableSwitch: true,
+  respectPrefersColorScheme: false,
+},
+navbar: {
+  title: '',
+  logo: {
+    alt: 'MARA',
+    // updated to use the FOSS logo in the header
+    src: 'img/foss-logo.svg',
+    // dark mode variant so the logo text/icons remain visible in dark theme
+    srcDark: 'img/foss-logo-dark.svg',
+  },
+  items: [
+  { to: '/about', label: 'About', position: 'right' },
+  // Point the Blog navbar item to the project's Substack
+  { href: 'https://substack.com/@fossatmara', label: 'Blog', position: 'right' },
+    {
+      href: 'https://github.com/fossatmara',
+      label: 'GitHub',
+      position: 'right',
     },
-    navbar: {
-      title: 'My Site',
-      logo: {
-        alt: 'My Site Logo',
-        src: 'img/logo.svg',
-      },
+    { to: '/contact', label: 'Contact', position: 'right' },
+    {
+  to: '/contributing',
+  label: 'Get Started',
+  position: 'right',
+  className: 'navbar__cta',
+},
+  ],
+},
+footer: {
+  style: 'light',
+  links: [
+    {
+      // no title on purpose
       items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
-          position: 'left',
-          label: 'Tutorial',
-        },
-        {to: '/blog', label: 'Blog', position: 'left'},
-        {
-          href: 'https://github.com/facebook/docusaurus',
-          label: 'GitHub',
-          position: 'right',
-        },
+        { label: 'Open Source Policy', to: '/open-source-policy' },
+        { label: 'Terms of Use', to: '/terms' },
+        { label: 'Disclaimer', to: '/disclaimer' },
+        { label: 'Trademark Policy', to: '/trademarks' },
+        { label: 'Licenses', to: '/licenses' },
       ],
     },
-    footer: {
-      style: 'dark',
-      links: [
-        {
-          title: 'Docs',
-          items: [
-            {
-              label: 'Tutorial',
-              to: '/docs/intro',
-            },
-          ],
-        },
-        {
-          title: 'Community',
-          items: [
-            {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'X',
-              href: 'https://x.com/docusaurus',
-            },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'Blog',
-              to: '/blog',
-            },
-            {
-              label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
-            },
-          ],
-        },
-      ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
-    },
+  ],
+  copyright: `Copyright © ${new Date().getFullYear()} MARA.`,
+},
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
