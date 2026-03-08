@@ -1,0 +1,141 @@
+/* About page styles */
+.header {
+  padding: 3.25rem 1.25rem 1.75rem;
+  border-bottom: 1px solid var(--ifm-border-color, #f3f4f6);
+  background: var(--ifm-background-color, #ffffff);
+}
+
+.headerInner {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 1.25rem;
+}
+
+.title {
+  font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.85rem;
+  color: var(--ifm-font-color-base, #0b0b0f);
+}
+
+.subtitle {
+  max-width: 880px;
+  margin: 0 auto;
+  color: var(--ifm-font-color-secondary, #6b7280);
+  line-height: 1.75;
+  font-size: 1.06rem;
+}
+
+.main {
+  padding: 2.25rem 1.25rem 4rem;
+}
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 900;
+  margin: 0 0 1.5rem;
+  color: #0b0b0f;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--ifm-background-color, #ffffff);
+  border: 1px solid var(--ifm-border-color, #f3f4f6);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 14px 30px rgba(17, 24, 39, 0.06);
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.iconWrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #f97316;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+/* Dark mode overrides (Docusaurus sets data-theme="dark" on :root) */
+:root[data-theme='dark'] .header {
+  border-bottom-color: rgba(255,255,255,0.06);
+  background: var(--ifm-color-gray-900, #0b0b0b);
+}
+
+:root[data-theme='dark'] .title {
+  color: var(--ifm-font-color-base, #ffffff);
+}
+
+:root[data-theme='dark'] .subtitle {
+  color: var(--ifm-font-color-secondary, #9ca3af);
+}
+
+:root[data-theme='dark'] .card {
+  /* Use a slightly translucent card surface in dark mode so inner text remains readable */
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.04);
+  box-shadow: 0 10px 24px rgba(2,6,23,0.6);
+  color: var(--ifm-font-color-base, #ffffff);
+}
+
+:root[data-theme='dark'] .iconWrap {
+  background: rgba(249,115,22,0.12);
+  border-color: rgba(249,115,22,0.20);
+  color: #f97316;
+}
+
+:root[data-theme='dark'] .cardTitle {
+  color: var(--ifm-font-color-base, #ffffff);
+}
+
+:root[data-theme='dark'] .cardBody {
+  color: var(--ifm-font-color-secondary, #9ca3af);
+}
+
+:root[data-theme='dark'] .sectionTitle {
+  color: var(--ifm-font-color-base, #ffffff);
+}
+
+.cardTitle {
+  margin: 0 0 0.7rem;
+  font-weight: 900;
+  font-size: 1.2rem;
+  color: #0b0b0f;
+}
+
+.cardBody {
+  margin: 0;
+  color: #6b7280;
+  line-height: 1.65;
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
